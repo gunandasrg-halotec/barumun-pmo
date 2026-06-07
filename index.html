@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup Project Management Replanting Kebun Sosa</title>
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --panel: rgba(255, 255, 255, 0.9);
+      --panel-strong: #ffffff;
+      --line: rgba(42, 69, 53, 0.14);
+      --line-strong: rgba(42, 69, 53, 0.28);
+      --text: #1f3428;
+      --muted: #66756b;
+      --green-900: #173325;
+      --green-800: #234531;
+      --green-700: #2e5f3d;
+      --green-600: #3f7a4e;
+      --green-500: #5f9a67;
+      --green-200: #dcead5;
+      --soil: #c8803f;
+      --soil-soft: #f3d7b9;
+      --gold: #d4a537;
+      --danger: #cb5f45;
+      --warning: #e0a72b;
+      --ok: #4f8f5d;
+      --shadow: 0 18px 45px rgba(24, 37, 29, 0.12);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(213, 165, 55, 0.12), transparent 26%),
+        radial-gradient(circle at right, rgba(95, 154, 103, 0.14), transparent 28%),
+        linear-gradient(180deg, #f7f4eb 0%, #eef3ea 100%);
+      min-height: 100vh;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(12px);
+      opacity: 0.55;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      left: -60px;
+      background: rgba(200, 128, 63, 0.16);
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      right: -90px;
+      bottom: -80px;
+      background: rgba(95, 154, 103, 0.18);
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      padding: 28px 22px;
+      background:
+        linear-gradient(180deg, rgba(23, 51, 37, 0.98), rgba(24, 53, 39, 0.92)),
+        linear-gradient(135deg, rgba(212, 165, 55, 0.12), transparent 40%);
+      color: #f4f3ec;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(212, 165, 55, 0.18);
+      color: #f8eab8;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: rgba(244, 243, 236, 0.72);
+      line-height: 1.55;
+    }
+
+    .menu-group-title {
+      margin: 20px 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 236, 0.54);
+    }
+
+    .menu {
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu button {
+      border: 0;
+      text-align: left;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      transform: translateX(3px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .menu strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .menu span {
+      font-size: 12px;
+      color: rgba(244, 243, 236, 0.68);
+    }
+
+    .future-module {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .future-module strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .future-module p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(244, 243, 236, 0.68);
+      line-height: 1.5;
+    }
+
+    .main {
+      padding: 24px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .project-pill,
+    .search-box,
+    .top-actions {
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+
+    .project-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-pill h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .project-pill p,
+    .search-box p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      color: var(--green-800);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .chip.status-ok {
+      background: rgba(79, 143, 93, 0.13);
+      color: var(--green-700);
+      border-color: rgba(79, 143, 93, 0.22);
+    }
+
+    .chip.status-warn {
+      background: rgba(224, 167, 43, 0.16);
+      color: #89630c;
+      border-color: rgba(224, 167, 43, 0.25);
+    }
+
+    .chip.status-bad {
+      background: rgba(203, 95, 69, 0.12);
+      color: #a34733;
+      border-color: rgba(203, 95, 69, 0.2);
+    }
+
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box input,
+    .toolbar select,
+    .toolbar input,
+    .form-grid input,
+    .form-grid select {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: white;
+      font-weight: 700;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card,
+    .metrics,
+    .section-card,
+    .editor-card,
+    .gantt-card {
+      border-radius: var(--radius-xl);
+      padding: 22px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(23, 51, 37, 0.98), rgba(46, 95, 61, 0.92)),
+        linear-gradient(135deg, rgba(212, 165, 55, 0.16), transparent 42%);
+      color: #f6f5ef;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -90px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(212, 165, 55, 0.12);
+    }
+
+    .hero-card h3 {
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      max-width: 540px;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: rgba(246, 245, 239, 0.8);
+      line-height: 1.6;
+      max-width: 580px;
+    }
+
+    .hero-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .hero-stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat span {
+      font-size: 12px;
+      color: rgba(246, 245, 239, 0.76);
+    }
+
+    .metrics {
+      display: grid;
+      gap: 14px;
+    }
+
+    .kpi {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+    }
+
+    .kpi label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi strong {
+      font-size: 24px;
+    }
+
+    .kpi-bar {
+      margin-top: 12px;
+      height: 8px;
+      background: #e8ede6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kpi-bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green-500), var(--gold));
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3,
+    .section-title h4 {
+      margin: 0;
+    }
+
+    .section-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .toolbar .stretch {
+      flex: 1 1 220px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 12px 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      font: inherit;
+      color: white;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      box-shadow: 0 10px 24px rgba(46, 95, 61, 0.2);
+    }
+
+    .btn.secondary {
+      color: var(--green-800);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 14px;
+      z-index: 2;
+    }
+
+    .summary-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(24, 37, 29, 0.06);
+    }
+
+    .summary-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-item strong {
+      font-size: 24px;
+    }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.9fr;
+      gap: 18px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1250px;
+      font-size: 13px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eef4ed;
+      color: var(--green-800);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(42, 69, 53, 0.08);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: rgba(220, 234, 213, 0.2);
+    }
+
+    .group-row {
+      background: rgba(35, 69, 49, 0.96);
+      color: white;
+      font-weight: 700;
+    }
+
+    .subtotal-row {
+      background: rgba(212, 165, 55, 0.1);
+      color: #6a4a07;
+      font-weight: 700;
+    }
+
+    .grand-row {
+      background: rgba(23, 51, 37, 0.08);
+      font-weight: 800;
+    }
+
+    .indent-1 { padding-left: 24px; }
+    .indent-2 { padding-left: 42px; }
+    .indent-3 { padding-left: 58px; }
+
+    .editable {
+      color: var(--green-800);
+      text-decoration: underline dotted rgba(46, 95, 61, 0.45);
+      text-underline-offset: 5px;
+    }
+
+    .formula {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge.running {
+      background: rgba(79, 143, 93, 0.16);
+      color: #256239;
+    }
+
+    .badge.planned {
+      background: rgba(212, 165, 55, 0.16);
+      color: #8c6505;
+    }
+
+    .badge.delay {
+      background: rgba(203, 95, 69, 0.15);
+      color: #9f3f2b;
+    }
+
+    .badge.done {
+      background: rgba(35, 69, 49, 0.12);
+      color: #234531;
+    }
+
+    .editor-card,
+    .gantt-card,
+    .section-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow);
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel-block {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+    }
+
+    .panel-block h4 {
+      margin: 0 0 8px;
+    }
+
+    .panel-block p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .read-only {
+      background: #eff4ef !important;
+      color: var(--green-800);
+      font-weight: 600;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .preview-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(220, 234, 213, 0.36);
+      border: 1px solid rgba(95, 154, 103, 0.18);
+    }
+
+    .preview-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .progress-row {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e8ede7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-track i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .wbd-footer {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .gantt-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .gantt-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .task-panel,
+    .timeline-panel {
+      min-height: 640px;
+    }
+
+    .task-panel {
+      border-right: 1px solid var(--line);
+      background: linear-gradient(180deg, #fbfcfa, #f4f8f3);
+    }
+
+    .task-head,
+    .timeline-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: rgba(238, 244, 237, 0.98);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .task-head,
+    .task-row {
+      display: grid;
+      grid-template-columns: 1fr 72px 74px;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    .task-row {
+      border-bottom: 1px solid rgba(42, 69, 53, 0.08);
+    }
+
+    .task-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .task-title strong {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .task-title span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .timeline-head {
+      display: grid;
+      grid-template-rows: auto auto;
+    }
+
+    .month-row,
+    .week-row,
+    .timeline-grid-row {
+      display: grid;
+      grid-template-columns: repeat(28, minmax(34px, 1fr));
+    }
+
+    .month-row div,
+    .week-row div {
+      padding: 12px 0;
+      text-align: center;
+      font-size: 12px;
+      border-left: 1px solid rgba(42, 69, 53, 0.08);
+    }
+
+    .month-row div {
+      font-weight: 700;
+      color: var(--green-800);
+      background: rgba(220, 234, 213, 0.46);
+    }
+
+    .week-row div {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .timeline-body {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          to right,
+          rgba(42, 69, 53, 0.06) 0,
+          rgba(42, 69, 53, 0.06) 1px,
+          transparent 1px,
+          transparent calc(100% / 28)
+        );
+    }
+
+    .timeline-grid-row {
+      position: relative;
+      min-height: 58px;
+      border-bottom: 1px solid rgba(42, 69, 53, 0.08);
+      align-items: center;
+      padding: 0 8px;
+    }
+
+    .timeline-grid-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          to right,
+          transparent 0,
+          transparent calc((100% / 28) - 1px),
+          rgba(42, 69, 53, 0.06) calc((100% / 28) - 1px),
+          rgba(42, 69, 53, 0.06) calc(100% / 28)
+        );
+      pointer-events: none;
+    }
+
+    .bar {
+      position: absolute;
+      height: 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 10px 18px rgba(24, 37, 29, 0.16);
+    }
+
+    .bar .fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .bar span {
+      position: relative;
+      z-index: 1;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+
+    .bar.group-a { background: linear-gradient(135deg, #2d7d46, #68a56c); }
+    .bar.group-b { background: linear-gradient(135deg, #8c6a18, #cf9f3c); }
+    .bar.group-c { background: linear-gradient(135deg, #4d7f79, #6cb0a7); }
+    .bar.group-d { background: linear-gradient(135deg, #a95d35, #d8824d); }
+    .bar.group-e { background: linear-gradient(135deg, #87553f, #c08257); }
+    .bar.group-f { background: linear-gradient(135deg, #58656f, #7b8b97); }
+    .bar.delay { outline: 2px solid rgba(203, 95, 69, 0.9); }
+
+    .today-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--danger);
+      left: 57.14%;
+      z-index: 3;
+      box-shadow: 0 0 0 4px rgba(203, 95, 69, 0.12);
+    }
+
+    .today-line::before {
+      content: "Today";
+      position: absolute;
+      top: 10px;
+      left: -18px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .legend .chip i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .empty-state,
+    .loading-state,
+    .danger-box {
+      padding: 16px;
+      border-radius: 18px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed var(--line-strong);
+      color: var(--muted);
+    }
+
+    .loading-state {
+      background: linear-gradient(90deg, rgba(220, 234, 213, 0.42), rgba(255,255,255,0.9), rgba(220, 234, 213, 0.42));
+      background-size: 220% 100%;
+      animation: shimmer 2.2s infinite linear;
+      border: 1px solid rgba(95, 154, 103, 0.14);
+      color: var(--green-700);
+    }
+
+    .danger-box {
+      background: rgba(203, 95, 69, 0.08);
+      border: 1px solid rgba(203, 95, 69, 0.18);
+      color: #9f3f2b;
+    }
+
+    .progress-layout,
+    .curve-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .progress-table-wrap {
+      overflow: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .mini-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px;
+    }
+
+    .mini-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      margin: 0;
+    }
+
+    .mini-progress em {
+      font-style: normal;
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .badge.partial {
+      background: rgba(95, 154, 103, 0.15);
+      color: #366c42;
+    }
+
+    .badge.over {
+      background: rgba(203, 95, 69, 0.15);
+      color: #9f3f2b;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      align-items: center;
+    }
+
+    .activity-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-600), var(--gold));
+      box-shadow: 0 0 0 5px rgba(95, 154, 103, 0.12);
+    }
+
+    .activity-item strong,
+    .deviation-row strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .activity-item span,
+    .deviation-row span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .upload-placeholder {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px dashed var(--line-strong);
+      background: rgba(220, 234, 213, 0.2);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .preview-grid.four-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .curve-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .chart-card {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(24, 37, 29, 0.06);
+    }
+
+    .chart-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chart-meta h4 {
+      margin: 0;
+    }
+
+    .chart-meta p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .chart-shell {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(220, 234, 213, 0.35), rgba(255,255,255,0.98)),
+        linear-gradient(90deg, rgba(255,255,255,0.6), rgba(244, 241, 232, 0.9));
+      border: 1px solid rgba(42, 69, 53, 0.08);
+      padding: 16px 16px 10px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 280px;
+      display: block;
+    }
+
+    .axis-labels {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .chart-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(220, 234, 213, 0.22);
+      border: 1px solid rgba(95, 154, 103, 0.16);
+      color: var(--green-800);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .insight-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .insight-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+    }
+
+    .insight-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .insight-stat strong {
+      font-size: 22px;
+    }
+
+    .deviation-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .deviation-row {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+    }
+
+    .deviation-metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--green-800);
+    }
+
+    .modal-placeholder {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 165, 55, 0.28);
+      background: rgba(212, 165, 55, 0.1);
+      color: #7b5a10;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(16, 29, 22, 0.52);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .modal-window {
+      width: min(980px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 24px 64px rgba(24, 37, 29, 0.28);
+    }
+
+    .modal-head,
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px;
+    }
+
+    .modal-head {
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      z-index: 1;
+    }
+
+    .modal-head h4 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .modal-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--green-800);
+      cursor: pointer;
+      font: inherit;
+      font-size: 20px;
+    }
+
+    .modal-body {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .modal-foot {
+      border-top: 1px solid var(--line);
+      position: sticky;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .metric-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 18px;
+    }
+
+    .doc-dropzone {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px dashed var(--line-strong);
+      background: rgba(220, 234, 213, 0.2);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .report-list,
+    .settings-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .report-card,
+    .settings-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+    }
+
+    .report-card strong,
+    .settings-row strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .report-card span,
+    .settings-row span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .toggle-placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(220, 234, 213, 0.45);
+      border: 1px solid rgba(95, 154, 103, 0.18);
+      font-size: 12px;
+      color: var(--green-800);
+    }
+
+    .toggle-placeholder i {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      position: relative;
+      display: inline-block;
+    }
+
+    .toggle-placeholder i::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -20% 0; }
+    }
+
+    @media (max-width: 1280px) {
+      .hero,
+      .editor-layout,
+      .progress-layout,
+      .curve-layout,
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .gantt-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .task-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .modal-overlay {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .main {
+        padding: 16px;
+      }
+
+      .summary-bar,
+      .preview-grid,
+      .hero-grid,
+      .form-grid,
+      .insight-grid,
+      .preview-grid.four-cols,
+      .metric-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-tag">Plantation PMO</div>
+        <h1>Replanting Control Center</h1>
+        <p>Mockup aplikasi proyek manajemen untuk memantau WBD, biaya, jadwal, dan gantt pekerjaan replanting Kebun Sosa.</p>
+      </div>
+
+      <div class="menu-group-title">Menu Utama</div>
+      <nav class="menu">
+        <button class="nav-btn active" data-page="dashboard">
+          <strong>Dashboard</strong>
+          <span>Ringkasan KPI dan status proyek</span>
+        </button>
+        <button class="nav-btn" data-page="wbd">
+          <strong>WBD Pekerjaan</strong>
+          <span>Tambah, ubah, dan hitung bobot otomatis</span>
+        </button>
+        <button class="nav-btn" data-page="gantt">
+          <strong>Gantt Chart</strong>
+          <span>Timeline mingguan Juni-Desember 2026</span>
+        </button>
+        <button class="nav-btn" data-page="progress-input">
+          <strong>Progress Input</strong>
+          <span>Input realisasi volume dan biaya</span>
+        </button>
+        <button class="nav-btn" data-page="s-curve">
+          <strong>S-Curve Progress</strong>
+          <span>Analitik plan vs actual kumulatif</span>
+        </button>
+        <button class="nav-btn" data-page="biaya-bobot">
+          <strong>Biaya & Bobot</strong>
+          <span>Analitik biaya, bobot, dan deviasi</span>
+        </button>
+        <button class="nav-btn" data-page="dokumen">
+          <strong>Dokumen</strong>
+          <span>Kontrak, BA, invoice, dan foto</span>
+        </button>
+        <button class="nav-btn" data-page="laporan">
+          <strong>Laporan</strong>
+          <span>Generate dan export laporan proyek</span>
+        </button>
+        <button class="nav-btn" data-page="pengaturan-user">
+          <strong>Pengaturan User</strong>
+          <span>Profil, role, notifikasi, dan akses</span>
+        </button>
+      </nav>
+
+      <div class="menu-group-title">Ekspansi Bertahap</div>
+      <div class="future-module">
+        <strong>+ Tambah Menu Baru</strong>
+        <p>Area ini disiapkan agar modul baru seperti vendor, approval, GPS blok, atau inspeksi HSE bisa ditambahkan tanpa mengubah struktur utama.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="project-pill glass">
+          <div>
+            <h2>Replanting Kebun Sosa 2026</h2>
+            <p>WBD terintegrasi dengan jadwal mingguan, bobot biaya, dan status progres pekerjaan.</p>
+          </div>
+          <div class="cluster">
+            <div class="chip status-ok">On Track 74%</div>
+            <div class="chip">Periode: Jun - Des 2026</div>
+          </div>
+        </div>
+
+        <div class="search-box glass">
+          <input type="text" value="Cari item pekerjaan, grup, atau kode..." aria-label="Pencarian">
+          <p>Filter cepat untuk WBD, status, penanggung jawab, atau item terlambat.</p>
+        </div>
+
+        <div class="top-actions glass">
+          <div class="chip">Notifikasi 3</div>
+          <div class="chip">Mingguan</div>
+          <div class="avatar">GS</div>
+        </div>
+      </div>
+
+      <section id="dashboard" class="page active">
+        <div class="hero">
+          <div class="hero-card">
+            <div class="brand-tag">Executive Overview</div>
+            <h3>Software manajemen proyek replanting yang terasa siap dipakai di lapangan dan di kantor estate.</h3>
+            <p>Fokus mockup ini adalah struktur WBD hierarkis, kalkulasi biaya otomatis, jadwal kerja berbasis tanggal mulai dan durasi, serta sinkronisasi ke gantt chart mingguan seperti pola pada workbook asli.</p>
+            <div class="hero-grid">
+              <div class="hero-stat">
+                <strong>6</strong>
+                <span>Grup pekerjaan utama</span>
+              </div>
+              <div class="hero-stat">
+                <strong>109</strong>
+                <span>Baris WBD pada baseline Excel</span>
+              </div>
+              <div class="hero-stat">
+                <strong>28</strong>
+                <span>Minggu gantt Jun-Des</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="kpi glass">
+              <label>Total Biaya Proyek</label>
+              <strong>Rp 7,86 M</strong>
+              <div class="kpi-bar"><i style="width: 82%;"></i></div>
+            </div>
+            <div class="kpi glass">
+              <label>Item Aktif Minggu Ini</label>
+              <strong>18 Item</strong>
+              <div class="kpi-bar"><i style="width: 64%;"></i></div>
+            </div>
+            <div class="kpi glass">
+              <label>Item Berisiko Terlambat</label>
+              <strong>4 Item</strong>
+              <div class="kpi-bar"><i style="width: 26%; background: linear-gradient(90deg, var(--soil), var(--danger));"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Arsitektur Halaman Mockup</h3>
+              <p>Satu file ini menampilkan kerangka aplikasi utama, contoh halaman editor WBD, serta halaman gantt chart agar mudah dievaluasi sebelum masuk ke tahap pengembangan nyata.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Tree Table</div>
+              <div class="chip">Auto Formula</div>
+              <div class="chip">Weekly Gantt</div>
+            </div>
+          </div>
+
+          <div class="progress-list">
+            <div class="progress-row">
+              <div class="progress-head">
+                <strong>Persiapan Areal</strong>
+                <span>Bobot grup 18.4%</span>
+              </div>
+              <div class="progress-track"><i style="width: 71%; background: linear-gradient(90deg, #2d7d46, #68a56c);"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-head">
+                <strong>Persiapan Tanam</strong>
+                <span>Bobot grup 24.8%</span>
+              </div>
+              <div class="progress-track"><i style="width: 62%; background: linear-gradient(90deg, #8c6a18, #cf9f3c);"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-head">
+                <strong>Pekerjaan Lapangan</strong>
+                <span>Bobot grup 31.6%</span>
+              </div>
+              <div class="progress-track"><i style="width: 54%; background: linear-gradient(90deg, #a95d35, #d8824d);"></i></div>
+            </div>
+          </div>
+
+          <div class="empty-state">Empty state: bila belum ada proyek baru, tampilkan ajakan untuk import dari Excel WBD dan membuat baseline schedule pertama.</div>
+          <div class="loading-state">Loading state: skeleton dashboard, kalkulasi biaya, dan gantt timeline saat sinkronisasi data berlangsung.</div>
+        </div>
+      </section>
+
+      <section id="wbd" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>WBD Pekerjaan</h3>
+              <p>Mockup editor WBD hierarkis dengan perhitungan otomatis untuk total biaya, tanggal akhir, % komponen, dan % total sesuai pola formula pada workbook replanting.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip status-ok">Auto hitung aktif</div>
+              <div class="chip">Import Excel</div>
+              <div class="chip">Export PDF</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" id="openGroupModalBtn">+ Tambah Grup Pekerjaan</button>
+            <button class="btn secondary" id="openItemModalBtn">+ Tambah Item</button>
+            <button class="btn secondary">Import dari Excel</button>
+            <button class="btn secondary">Export Excel / PDF</button>
+            <div class="stretch"></div>
+            <select>
+              <option>Semua Grup</option>
+              <option>Persiapan Areal</option>
+              <option>Persiapan Tanam</option>
+              <option>Pekerjaan Lapangan</option>
+            </select>
+            <select>
+              <option>Semua Status</option>
+              <option>Belum Mulai</option>
+              <option>Berjalan</option>
+              <option>Selesai</option>
+              <option>Terlambat</option>
+            </select>
+            <input type="text" value="Filter tanggal atau penanggung jawab" aria-label="Filter">
+          </div>
+
+          <div class="summary-bar">
+            <div class="summary-item">
+              <span>Total Biaya</span>
+              <strong>Rp 7,86 M</strong>
+            </div>
+            <div class="summary-item">
+              <span>Total Progress</span>
+              <strong>74%</strong>
+            </div>
+            <div class="summary-item">
+              <span>Item Aktif</span>
+              <strong>18</strong>
+            </div>
+            <div class="summary-item">
+              <span>Item Terlambat</span>
+              <strong>4</strong>
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <div class="editor-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Uraian Pekerjaan</th>
+                      <th>Satuan</th>
+                      <th>Volume</th>
+                      <th>Tarif</th>
+                      <th>Total Biaya</th>
+                      <th>% Komponen</th>
+                      <th>% Total</th>
+                      <th>Tanggal Mulai</th>
+                      <th>Durasi</th>
+                      <th>Tanggal Akhir</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="group-row">
+                      <td>A</td>
+                      <td>Persiapan Areal</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>Rp 1.446.200.000</td>
+                      <td>-</td>
+                      <td>18,40%</td>
+                      <td>2026-06-08</td>
+                      <td>42 hari</td>
+                      <td>2026-07-19</td>
+                      <td><span class="badge running">Berjalan</span></td>
+                      <td><button class="chip open-wbd-group-modal" data-code="A" data-name="Persiapan Areal">Edit Grup</button></td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td class="indent-1">Tumbang / Bongkar / Chipping / Serak</td>
+                      <td>Pokok</td>
+                      <td class="editable">3.857</td>
+                      <td class="editable">60.000</td>
+                      <td>Rp 231.420.000 <span class="formula">Volume x Tarif</span></td>
+                      <td>16,00%</td>
+                      <td>2,95%</td>
+                      <td>2026-06-08</td>
+                      <td>14</td>
+                      <td>2026-06-21</td>
+                      <td><span class="badge running">Berjalan</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Areal" data-name="Tumbang / Bongkar / Chipping / Serak" data-unit="Pokok" data-volume="3857" data-rate="60000" data-start="2026-06-08" data-duration="14">Edit Item</button></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td class="indent-1">Babat Pandas</td>
+                      <td>Ha</td>
+                      <td class="editable">32</td>
+                      <td class="editable">2.800.000</td>
+                      <td>Rp 89.600.000</td>
+                      <td>6,19%</td>
+                      <td>1,14%</td>
+                      <td>2026-06-22</td>
+                      <td>21</td>
+                      <td>2026-07-12</td>
+                      <td><span class="badge planned">Belum Mulai</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Areal" data-name="Babat Pandas" data-unit="Ha" data-volume="32" data-rate="2800000" data-start="2026-06-22" data-duration="21">Edit Item</button></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td class="indent-1">Semprot Blangket Gulma 1x</td>
+                      <td>Keft</td>
+                      <td class="editable">1.144</td>
+                      <td class="editable">7.500</td>
+                      <td>Rp 8.580.000</td>
+                      <td>0,59%</td>
+                      <td>0,11%</td>
+                      <td>2026-07-13</td>
+                      <td>14</td>
+                      <td>2026-07-26</td>
+                      <td><span class="badge planned">Belum Mulai</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Areal" data-name="Semprot Blangket Gulma 1x" data-unit="Keft" data-volume="1144" data-rate="7500" data-start="2026-07-13" data-duration="14">Edit Item</button></td>
+                    </tr>
+                    <tr>
+                      <td>3.1</td>
+                      <td class="indent-2">Parakuat (Gramoxone)</td>
+                      <td>Gr</td>
+                      <td>91,52</td>
+                      <td>60.000</td>
+                      <td>Rp 5.491.200</td>
+                      <td>0,38%</td>
+                      <td>0,07%</td>
+                      <td>2026-07-13</td>
+                      <td>14</td>
+                      <td>2026-07-26</td>
+                      <td><span class="badge planned">Belum Mulai</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Areal" data-name="Parakuat (Gramoxone)" data-unit="Gr" data-volume="91.52" data-rate="60000" data-start="2026-07-13" data-duration="14">Edit Item</button></td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td></td>
+                      <td>Jumlah Biaya Persiapan Areal</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td>Rp 1.446.200.000</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td><span class="badge done">Subtotal</span></td>
+                      <td><span class="chip">Terkunci</span></td>
+                    </tr>
+                    <tr class="group-row">
+                      <td>B</td>
+                      <td>Persiapan Tanam</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>Rp 1.952.700.000</td>
+                      <td>-</td>
+                      <td>24,84%</td>
+                      <td>2026-07-20</td>
+                      <td>63 hari</td>
+                      <td>2026-09-20</td>
+                      <td><span class="badge running">Berjalan</span></td>
+                      <td><button class="chip open-wbd-group-modal" data-code="B" data-name="Persiapan Tanam">Edit Grup</button></td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td class="indent-1">Parit Batas / Isolasi</td>
+                      <td>Mtr</td>
+                      <td>3.200</td>
+                      <td>32.500</td>
+                      <td>Rp 104.000.000</td>
+                      <td>5,33%</td>
+                      <td>1,32%</td>
+                      <td>2026-08-03</td>
+                      <td>28</td>
+                      <td>2026-08-30</td>
+                      <td><span class="badge running">Berjalan</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Tanam" data-name="Parit Batas / Isolasi" data-unit="Mtr" data-volume="3200" data-rate="32500" data-start="2026-08-03" data-duration="28">Edit Item</button></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td class="indent-1">Pembuatan Jalan Baru</td>
+                      <td>Km</td>
+                      <td>2,10</td>
+                      <td>54.855.400</td>
+                      <td>Rp 115.196.340</td>
+                      <td>5,90%</td>
+                      <td>1,47%</td>
+                      <td>2026-08-10</td>
+                      <td>35</td>
+                      <td>2026-09-13</td>
+                      <td><span class="badge delay">Terlambat</span></td>
+                      <td><button class="chip open-wbd-item-modal" data-group="Persiapan Tanam" data-name="Pembuatan Jalan Baru" data-unit="Km" data-volume="2.10" data-rate="54855400" data-start="2026-08-10" data-duration="35">Edit Item</button></td>
+                    </tr>
+                    <tr class="grand-row">
+                      <td></td>
+                      <td>Total Biaya Proyek</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td>Rp 7.860.400.000</td>
+                      <td></td>
+                      <td>100,00%</td>
+                      <td>2026-06-08</td>
+                      <td>208 hari</td>
+                      <td>2026-12-31</td>
+                      <td><span class="badge done">Baseline</span></td>
+                      <td><span class="chip">Terkunci</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="wbd-footer">
+                <div class="chip">Inline edit</div>
+                <div class="chip">Expand / collapse grup</div>
+                <div class="chip">Formula badge</div>
+                <div class="chip">Sticky subtotal & grand total</div>
+              </div>
+            </div>
+
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Aturan Formula</h4>
+                <p>Tombol tambah dan edit sekarang membuka modal agar halaman utama WBD lebih fokus pada tree table, subtotal, dan monitoring baseline.</p>
+                <div class="progress-list">
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Total Biaya</strong>
+                      <span>Volume x Tarif</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>% Komponen</strong>
+                      <span>Total Biaya Item / Subtotal Grup</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>% Total</strong>
+                      <span>% Komponen x Bobot Grup</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Tanggal Akhir</strong>
+                      <span>Tanggal Mulai + Durasi - 1 hari</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-block">
+                <h4>Flow Tambah / Edit WBD</h4>
+                <div class="progress-list">
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Tambah Grup</strong>
+                      <span>Klik `Tambah Grup Pekerjaan`, isi data grup di modal, lalu simpan.</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Tambah Item</strong>
+                      <span>Klik `Tambah Item`, pilih parent grup, lalu isi detail item pekerjaan.</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Edit Existing</strong>
+                      <span>Gunakan tombol `Edit Grup` atau `Edit Item` langsung dari baris tabel yang relevan.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="danger-box">Modal konfirmasi hapus: “Yakin ingin menghapus item ini? Sub-item dan timeline terkait akan ikut diperbarui.”</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="biaya-bobot" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Biaya & Bobot</h3>
+              <p>Halaman analitik untuk melihat hubungan antara biaya rencana, biaya realisasi, bobot grup pekerjaan, dan capaian progress berbobot.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip status-warn">Deviasi tertinggi: Persiapan Tanam</div>
+              <div class="chip">Snapshot Mingguan</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <select><option>Periode Juni - Desember 2026</option></select>
+            <select><option>Semua Grup</option><option>Persiapan Areal</option><option>Persiapan Tanam</option></select>
+            <select><option>Semua Status</option><option>On Track</option><option>Perlu Review</option></select>
+            <div class="stretch"></div>
+            <button class="btn secondary">Export Ringkasan</button>
+          </div>
+          <div class="summary-bar">
+            <div class="summary-item"><span>Total Biaya Proyek</span><strong>Rp 7,86 M</strong></div>
+            <div class="summary-item"><span>Total Biaya Realisasi</span><strong>Rp 5,28 M</strong></div>
+            <div class="summary-item"><span>Deviasi Biaya</span><strong>+4,2%</strong></div>
+            <div class="summary-item"><span>Bobot Tercapai</span><strong>67,8%</strong></div>
+          </div>
+          <div class="split-layout">
+            <div class="editor-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Grup</th><th>Biaya Rencana</th><th>Biaya Realisasi</th><th>Deviasi</th><th>Bobot Grup</th><th>Progress Bobot</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Persiapan Areal</td><td>Rp 1,45 M</td><td>Rp 1,11 M</td><td>-2,1%</td><td>18,40%</td><td><div class="mini-progress"><div class="progress-track"><i style="width:71%; background:linear-gradient(90deg, #2d7d46, #68a56c);"></i></div><em>13,1%</em></div></td><td><span class="badge partial">Sehat</span></td></tr>
+                    <tr><td>Persiapan Tanam</td><td>Rp 1,95 M</td><td>Rp 2,08 M</td><td>+6,6%</td><td>24,84%</td><td><div class="mini-progress"><div class="progress-track"><i style="width:63%; background:linear-gradient(90deg, #8c6a18, #cf9f3c);"></i></div><em>15,6%</em></div></td><td><span class="badge over">Perlu Review</span></td></tr>
+                    <tr><td>Pembibitan Mukuna</td><td>Rp 0,88 M</td><td>Rp 0,84 M</td><td>-1,4%</td><td>11,20%</td><td><div class="mini-progress"><div class="progress-track"><i style="width:100%; background:linear-gradient(90deg, #4d7f79, #6cb0a7);"></i></div><em>11,2%</em></div></td><td><span class="badge done">Selesai</span></td></tr>
+                    <tr><td>Pekerjaan Lapangan</td><td>Rp 2,48 M</td><td>Rp 1,09 M</td><td>-8,9%</td><td>31,60%</td><td><div class="mini-progress"><div class="progress-track"><i style="width:47%; background:linear-gradient(90deg, #a95d35, #d8824d);"></i></div><em>14,9%</em></div></td><td><span class="badge running">Berjalan</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Insight Cepat</h4>
+                <div class="progress-list">
+                  <div class="progress-row"><div class="progress-head"><strong>Biaya Terbesar</strong><span>Pekerjaan Lapangan masih menjadi komponen biaya terbesar terhadap total proyek.</span></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Deviasi Tertinggi</strong><span>Persiapan Tanam memimpin deviasi biaya karena pekerjaan jalan baru dan mobilisasi.</span></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Paling Efisien</strong><span>Pembibitan Mukuna selesai dengan biaya sedikit di bawah rencana baseline.</span></div></div>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h4>Visual Bobot</h4>
+                <div class="progress-list">
+                  <div class="progress-row"><div class="progress-head"><strong>Persiapan Areal</strong><span>18,4% bobot</span></div><div class="progress-track"><i style="width:71%; background:linear-gradient(90deg, #2d7d46, #68a56c);"></i></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Persiapan Tanam</strong><span>24,84% bobot</span></div><div class="progress-track"><i style="width:63%; background:linear-gradient(90deg, #8c6a18, #cf9f3c);"></i></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Pekerjaan Lapangan</strong><span>31,60% bobot</span></div><div class="progress-track"><i style="width:47%; background:linear-gradient(90deg, #a95d35, #d8824d);"></i></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dokumen" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Dokumen</h3>
+              <p>Repositori dokumen proyek untuk kontrak, berita acara, invoice, approval, dan dokumentasi lapangan.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Versi Dokumen Aktif</div>
+              <div class="chip status-ok">3 dokumen menunggu review</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btn">Upload Dokumen</button>
+            <input class="stretch" type="text" value="Cari dokumen..." aria-label="Cari dokumen">
+            <select><option>Semua Kategori</option><option>Kontrak</option><option>Berita Acara</option><option>Invoice</option><option>Foto Lapangan</option></select>
+            <select><option>Semua Tanggal</option><option>Minggu Ini</option><option>Bulan Ini</option></select>
+          </div>
+          <div class="summary-bar">
+            <div class="summary-item"><span>Total Dokumen</span><strong>146</strong></div>
+            <div class="summary-item"><span>Dokumen Terbaru</span><strong>12 Hari Ini</strong></div>
+            <div class="summary-item"><span>Menunggu Verifikasi</span><strong>3</strong></div>
+            <div class="summary-item"><span>Dokumen Penting</span><strong>18</strong></div>
+          </div>
+          <div class="split-layout">
+            <div class="editor-card">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Nama Dokumen</th><th>Kategori</th><th>Tanggal Upload</th><th>Upload Oleh</th><th>Versi</th><th>Status</th><th>Aksi</th></tr></thead>
+                  <tbody>
+                    <tr><td>Kontrak Pekerjaan Jalan Baru</td><td>Kontrak</td><td>06 Jun 2026</td><td>Admin Proyek</td><td>v2.1</td><td><span class="badge done">Final</span></td><td><span class="chip">Lihat</span></td></tr>
+                    <tr><td>BA Progress Parit Batas</td><td>Berita Acara</td><td>18 Agu 2026</td><td>Supervisor Lapangan</td><td>v1.0</td><td><span class="badge partial">Menunggu Review</span></td><td><span class="chip">Review</span></td></tr>
+                    <tr><td>Invoice Mobilisasi Alat Berat</td><td>Invoice</td><td>21 Agu 2026</td><td>Finance</td><td>v1.2</td><td><span class="badge running">Disetujui</span></td><td><span class="chip">Unduh</span></td></tr>
+                    <tr><td>Foto Drone Blok Timur</td><td>Foto Lapangan</td><td>03 Sep 2026</td><td>Estate Manager</td><td>v1.0</td><td><span class="badge planned">Draft</span></td><td><span class="chip">Preview</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Upload Area</h4>
+                <div class="doc-dropzone">Drag & drop placeholder untuk kontrak, BA, invoice, foto lapangan, approval, atau peta/layout proyek.</div>
+              </div>
+              <div class="panel-block">
+                <h4>Recent Activity</h4>
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot"></div><div><strong>BA Progress Parit Batas diunggah</strong><span>Dokumen baru masuk dan menunggu review oleh estate manager.</span></div><span>Baru saja</span></div>
+                  <div class="activity-item"><div class="activity-dot"></div><div><strong>Invoice Mobilisasi disetujui</strong><span>Dokumen berpindah ke status final dan siap masuk lampiran laporan.</span></div><span>Hari ini</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="laporan" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Laporan</h3>
+              <p>Pusat generate, pratinjau, dan export laporan progres, biaya, deviasi, serta dokumentasi proyek replanting.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Auto Cover</div>
+              <div class="chip status-ok">7 laporan siap distribusi</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <select><option>Periode September 2026</option></select>
+            <select><option>Laporan Progress Mingguan</option><option>Laporan Progress Bulanan</option><option>Laporan Biaya</option><option>Laporan Deviasi</option><option>Laporan Dokumentasi</option></select>
+            <select><option>Semua Grup</option><option>Persiapan Tanam</option><option>Pekerjaan Lapangan</option></select>
+            <div class="stretch"></div>
+            <button class="btn secondary">Generate Laporan</button>
+            <button class="btn secondary">Export PDF</button>
+            <button class="btn">Export Excel</button>
+          </div>
+          <div class="summary-bar">
+            <div class="summary-item"><span>Laporan Minggu Ini</span><strong>4</strong></div>
+            <div class="summary-item"><span>Laporan Bulan Ini</span><strong>11</strong></div>
+            <div class="summary-item"><span>Progress Rata-rata</span><strong>68%</strong></div>
+            <div class="summary-item"><span>Deviasi Utama</span><strong>Biaya Jalan Baru</strong></div>
+          </div>
+          <div class="split-layout">
+            <div class="report-list">
+              <div class="report-card"><strong>Laporan Progress Mingguan</strong><span>Ringkasan aktivitas lapangan, status item kritis, dan 3 foto terbaru. Generate terakhir: 07 Sep 2026.</span></div>
+              <div class="report-card"><strong>Laporan Progress Bulanan</strong><span>Komparasi progress kumulatif, S-curve, dan ringkasan deviasi per grup pekerjaan.</span></div>
+              <div class="report-card"><strong>Laporan Biaya</strong><span>Menampilkan breakdown biaya rencana vs realisasi, approval pembayaran, dan catatan finance.</span></div>
+              <div class="report-card"><strong>Laporan Dokumentasi</strong><span>Kompilasi BA, invoice, foto lapangan, dan approval penting untuk audit proyek.</span></div>
+            </div>
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Hasil Generate Terbaru</h4>
+                <div class="report-list">
+                  <div class="report-card"><strong>Weekly Report - Week 2 September</strong><span>Status distribusi: sudah dikirim ke Estate Manager dan Finance.</span></div>
+                  <div class="report-card"><strong>Cost Deviation Report - Agustus</strong><span>Status distribusi: menunggu finalisasi lampiran invoice.</span></div>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h4>Mini Cover Preview</h4>
+                <div class="hero-card" style="padding:18px;">
+                  <div class="brand-tag">Preview Report</div>
+                  <h3 style="font-size:24px;">Laporan Progress Mingguan Replanting Kebun Sosa</h3>
+                  <p>Periode minggu ke-2 September 2026 dengan status proyek, capaian utama, dan deviasi kritis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pengaturan-user" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Pengaturan User</h3>
+              <p>Kelola profil pengguna, role, assignment kebun/proyek, preferensi notifikasi, dan hak akses tim.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Role Aktif: Admin Proyek</div>
+              <div class="chip status-ok">Akses Tim Tersinkron</div>
+            </div>
+          </div>
+          <div class="split-layout">
+            <div class="settings-list">
+              <div class="panel-block">
+                <h4>Profil Pengguna</h4>
+                <div class="metric-grid-3">
+                  <div class="preview-item"><span>Nama</span><strong>Gunanda Siregar</strong></div>
+                  <div class="preview-item"><span>Email</span><strong>gunandasrg@gmail.com</strong></div>
+                  <div class="preview-item"><span>Jabatan</span><strong>Admin Proyek</strong></div>
+                  <div class="preview-item"><span>Estate / Kebun</span><strong>Kebun Sosa</strong></div>
+                  <div class="preview-item"><span>Project</span><strong>Replanting 2026</strong></div>
+                  <div class="preview-item"><span>Aksi</span><strong>Edit Profil</strong></div>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h4>Hak Akses / Role</h4>
+                <div class="progress-list">
+                  <div class="progress-row"><div class="progress-head"><strong>Admin Proyek</strong><span>Akses penuh untuk WBD, biaya, progress, dokumen, dan laporan.</span></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Estate Manager</strong><span>Approval operasional dan review deviasi.</span></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Supervisor Lapangan</strong><span>Input progress dan dokumentasi.</span></div></div>
+                  <div class="progress-row"><div class="progress-head"><strong>Finance / Viewer</strong><span>Monitoring biaya atau akses baca saja.</span></div></div>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h4>Team Access</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Nama</th><th>Role</th><th>Unit</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                      <tr><td>Gunanda Siregar</td><td>Admin Proyek</td><td>Kebun Sosa</td><td><span class="badge done">Aktif</span></td><td><span class="chip">Kelola</span></td></tr>
+                      <tr><td>R. Hasibuan</td><td>Estate Manager</td><td>Kebun Sosa</td><td><span class="badge running">Aktif</span></td><td><span class="chip">Lihat</span></td></tr>
+                      <tr><td>A. Nasution</td><td>Finance</td><td>Regional</td><td><span class="badge partial">Terbatas</span></td><td><span class="chip">Ubah</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Preferensi Notifikasi</h4>
+                <div class="settings-list">
+                  <div class="settings-row"><strong>Email Notification</strong><span>Kirim ringkasan progress dan approval dokumen ke email utama.</span><div class="toggle-placeholder"><i></i> Aktif</div></div>
+                  <div class="settings-row"><strong>In-app Notification</strong><span>Tampilkan alert deviasi biaya dan keterlambatan di dashboard.</span><div class="toggle-placeholder"><i></i> Aktif</div></div>
+                  <div class="settings-row"><strong>Reminder Progress</strong><span>Pengingat input progress setiap sore untuk supervisor lapangan.</span><div class="toggle-placeholder"><i></i> Aktif</div></div>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h4>Keamanan Akun</h4>
+                <div class="report-list">
+                  <div class="report-card"><strong>Ubah Password</strong><span>Terakhir diperbarui 21 hari lalu.</span></div>
+                  <div class="report-card"><strong>Sesi Aktif</strong><span>Desktop utama, browser kantor estate, dan mobile supervisor.</span></div>
+                  <div class="report-card"><strong>Last Login</strong><span>07 Juni 2026, 08:14 WIB dari perangkat MacBook Pro.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gantt" class="page">
+        <div class="gantt-card glass">
+          <div class="gantt-header">
+            <div>
+              <h3 style="margin:0;">Gantt Chart Berdasarkan WBD</h3>
+              <p style="margin:6px 0 0; color:var(--muted); font-size:13px;">Timeline disusun mingguan per bulan dari Juni sampai Desember 2026, sinkron dengan struktur pekerjaan di halaman WBD.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Zoom: Mingguan</div>
+              <div class="chip status-ok">On Track 14</div>
+              <div class="chip status-warn">Delay 4</div>
+              <div class="chip">Completed 9</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <select>
+              <option>Semua Grup</option>
+              <option>Persiapan Areal</option>
+              <option>Persiapan Tanam</option>
+              <option>Pekerjaan Lapangan</option>
+            </select>
+            <select>
+              <option>Semua Status</option>
+              <option>On Track</option>
+              <option>Delay</option>
+              <option>Completed</option>
+            </select>
+            <select>
+              <option>Mingguan</option>
+              <option>Bulanan</option>
+            </select>
+            <button class="btn secondary">Tampilkan Baseline vs Actual</button>
+            <div class="stretch"></div>
+            <button class="btn">+ Tambah Milestone</button>
+          </div>
+
+          <div class="gantt-layout">
+            <div class="task-panel">
+              <div class="task-head">
+                <strong>Pekerjaan</strong>
+                <strong>Bobot</strong>
+                <strong>Status</strong>
+              </div>
+
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>A. Persiapan Areal</strong>
+                  <span>Header grup</span>
+                </div>
+                <div>18,4%</div>
+                <div><span class="badge running">Live</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Tumbang / Bongkar / Chipping</strong>
+                  <span>08 Jun - 21 Jun</span>
+                </div>
+                <div>2,95%</div>
+                <div><span class="badge running">72%</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Babat Pandas</strong>
+                  <span>22 Jun - 12 Jul</span>
+                </div>
+                <div>1,14%</div>
+                <div><span class="badge planned">Plan</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Semprot Blangket Gulma 1x</strong>
+                  <span>13 Jul - 26 Jul</span>
+                </div>
+                <div>0,11%</div>
+                <div><span class="badge planned">Plan</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>B. Persiapan Tanam</strong>
+                  <span>Header grup</span>
+                </div>
+                <div>24,84%</div>
+                <div><span class="badge running">Live</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Parit Batas / Isolasi</strong>
+                  <span>03 Agu - 30 Agu</span>
+                </div>
+                <div>1,32%</div>
+                <div><span class="badge running">65%</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Pembuatan Jalan Baru</strong>
+                  <span>10 Agu - 13 Sep</span>
+                </div>
+                <div>1,47%</div>
+                <div><span class="badge delay">Delay</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>C. Pembibitan Mukuna</strong>
+                  <span>Header grup</span>
+                </div>
+                <div>11,20%</div>
+                <div><span class="badge done">Done</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>Membuat Bedengan</strong>
+                  <span>15 Jun - 17 Agu</span>
+                </div>
+                <div>0,88%</div>
+                <div><span class="badge done">100%</span></div>
+              </div>
+              <div class="task-row">
+                <div class="task-title">
+                  <strong>D. Pekerjaan Lapangan</strong>
+                  <span>Header grup</span>
+                </div>
+                <div>31,60%</div>
+                <div><span class="badge running">Live</span></div>
+              </div>
+            </div>
+
+            <div class="timeline-panel">
+              <div class="timeline-head">
+                <div class="month-row">
+                  <div style="grid-column: span 4;">Juni</div>
+                  <div style="grid-column: span 4;">Juli</div>
+                  <div style="grid-column: span 4;">Agustus</div>
+                  <div style="grid-column: span 4;">September</div>
+                  <div style="grid-column: span 4;">Oktober</div>
+                  <div style="grid-column: span 4;">November</div>
+                  <div style="grid-column: span 4;">Desember</div>
+                </div>
+                <div class="week-row">
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                  <div>1</div><div>2</div><div>3</div><div>4</div>
+                </div>
+              </div>
+
+              <div class="timeline-body">
+                <div class="today-line"></div>
+
+                <div class="timeline-grid-row">
+                  <div class="bar group-a" style="left: 6%; width: 20%; top: 18px;">
+                    <div class="fill" style="width: 71%;"></div>
+                    <span>Grup A</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-a" style="left: 7%; width: 13%; top: 18px;">
+                    <div class="fill" style="width: 72%;"></div>
+                    <span>72%</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-a" style="left: 18%; width: 11%; top: 18px;">
+                    <div class="fill" style="width: 12%;"></div>
+                    <span>Plan</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-a" style="left: 29%; width: 10%; top: 18px;">
+                    <div class="fill" style="width: 0%;"></div>
+                    <span>Plan</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-b" style="left: 28%; width: 24%; top: 18px;">
+                    <div class="fill" style="width: 61%;"></div>
+                    <span>Grup B</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-b" style="left: 35%; width: 12%; top: 18px;">
+                    <div class="fill" style="width: 65%;"></div>
+                    <span>65%</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-b delay" style="left: 39%; width: 15%; top: 18px;">
+                    <div class="fill" style="width: 42%;"></div>
+                    <span>Delay</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-c" style="left: 10%; width: 26%; top: 18px;">
+                    <div class="fill" style="width: 100%;"></div>
+                    <span>Grup C</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-c" style="left: 12%; width: 22%; top: 18px;">
+                    <div class="fill" style="width: 100%;"></div>
+                    <span>Done</span>
+                  </div>
+                </div>
+                <div class="timeline-grid-row">
+                  <div class="bar group-d" style="left: 42%; width: 32%; top: 18px;">
+                    <div class="fill" style="width: 47%;"></div>
+                    <span>Grup D</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="chip"><i style="background:#2d7d46;"></i> Persiapan Areal</div>
+            <div class="chip"><i style="background:#cf9f3c;"></i> Persiapan Tanam</div>
+            <div class="chip"><i style="background:#6cb0a7;"></i> Pembibitan Mukuna</div>
+            <div class="chip"><i style="background:#d8824d;"></i> Pekerjaan Lapangan</div>
+            <div class="chip"><i style="background:#cb5f45;"></i> Risiko Delay</div>
+          </div>
+
+          <div class="empty-state">Interaksi mockup yang diasumsikan: klik task membuka detail item, drag bar menggeser jadwal, perubahan tanggal mulai atau durasi di WBD langsung memperbarui posisi bar di gantt.</div>
+        </div>
+      </section>
+
+      <section id="progress-input" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>Input Progress Pekerjaan</h3>
+              <p>Halaman operasional untuk mencatat realisasi volume pekerjaan dan biaya yang dibayarkan, lalu langsung melihat sisa rencana, status item, dan update terbaru lapangan.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip status-ok">Sinkron ke WBD</div>
+              <div class="chip status-warn">2 Over Budget</div>
+              <div class="chip">Update Harian</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" id="openProgressModalBtn">+ Tambah Progress</button>
+            <button class="btn secondary">Import Progress</button>
+            <button class="btn secondary">Export Laporan</button>
+            <select>
+              <option>Semua Grup</option>
+              <option>Persiapan Areal</option>
+              <option>Persiapan Tanam</option>
+              <option>Pekerjaan Lapangan</option>
+            </select>
+            <select>
+              <option>Semua Status</option>
+              <option>Belum Ada Realisasi</option>
+              <option>Sebagian</option>
+              <option>Selesai</option>
+              <option>Over Progress</option>
+              <option>Over Budget</option>
+            </select>
+            <select>
+              <option>Periode Juni - Desember 2026</option>
+              <option>Minggu Berjalan</option>
+              <option>Bulan Berjalan</option>
+            </select>
+            <div class="stretch"></div>
+            <input type="text" value="Cari item pekerjaan atau kode..." aria-label="Cari progress">
+          </div>
+
+          <div class="summary-bar">
+            <div class="summary-item">
+              <span>Total Progress Volume Realisasi</span>
+              <strong>67,8%</strong>
+            </div>
+            <div class="summary-item">
+              <span>Total Biaya Realisasi</span>
+              <strong>Rp 5,28 M</strong>
+            </div>
+            <div class="summary-item">
+              <span>Item Diupdate Hari Ini</span>
+              <strong>7 Item</strong>
+            </div>
+            <div class="summary-item">
+              <span>Belum Ada Realisasi</span>
+              <strong>11 Item</strong>
+            </div>
+          </div>
+
+          <div class="progress-layout">
+            <div class="editor-card">
+              <div class="progress-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Uraian Pekerjaan</th>
+                      <th>Grup</th>
+                      <th>Volume Rencana</th>
+                      <th>Volume Realisasi</th>
+                      <th>Sisa Volume</th>
+                      <th>Biaya Rencana</th>
+                      <th>Biaya Realisasi</th>
+                      <th>Sisa Biaya</th>
+                      <th>Update Terakhir</th>
+                      <th>Status Progress</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>A-01</td>
+                      <td>Tumbang / Bongkar / Chipping</td>
+                      <td>Persiapan Areal</td>
+                      <td>3.857 Pokok</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:72%; background:linear-gradient(90deg, #2d7d46, #68a56c);"></i></div>
+                          <em>2.775</em>
+                        </div>
+                      </td>
+                      <td>1.082</td>
+                      <td>Rp 231.420.000</td>
+                      <td>Rp 169.200.000</td>
+                      <td>Rp 62.220.000</td>
+                      <td>07 Jun 2026</td>
+                      <td><span class="badge partial">Sebagian</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Tumbang / Bongkar / Chipping">Update</button></td>
+                    </tr>
+                    <tr>
+                      <td>A-02</td>
+                      <td>Babat Pandas</td>
+                      <td>Persiapan Areal</td>
+                      <td>32 Ha</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:0%; background:linear-gradient(90deg, #8c6a18, #cf9f3c);"></i></div>
+                          <em>0</em>
+                        </div>
+                      </td>
+                      <td>32</td>
+                      <td>Rp 89.600.000</td>
+                      <td>Rp 0</td>
+                      <td>Rp 89.600.000</td>
+                      <td>-</td>
+                      <td><span class="badge planned">Belum Ada Realisasi</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Tumbang / Bongkar / Chipping">Update</button></td>
+                    </tr>
+                    <tr>
+                      <td>B-01</td>
+                      <td>Parit Batas / Isolasi</td>
+                      <td>Persiapan Tanam</td>
+                      <td>3.200 Mtr</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:93%; background:linear-gradient(90deg, #8c6a18, #cf9f3c);"></i></div>
+                          <em>2.976</em>
+                        </div>
+                      </td>
+                      <td>224</td>
+                      <td>Rp 104.000.000</td>
+                      <td>Rp 97.500.000</td>
+                      <td>Rp 6.500.000</td>
+                      <td>18 Agu 2026</td>
+                      <td><span class="badge partial">Sebagian</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Parit Batas / Isolasi">Update</button></td>
+                    </tr>
+                    <tr>
+                      <td>B-02</td>
+                      <td>Pembuatan Jalan Baru</td>
+                      <td>Persiapan Tanam</td>
+                      <td>2,10 Km</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:108%; background:linear-gradient(90deg, #cb5f45, #e0a72b);"></i></div>
+                          <em>2,27</em>
+                        </div>
+                      </td>
+                      <td>-0,17</td>
+                      <td>Rp 115.196.340</td>
+                      <td>Rp 128.540.000</td>
+                      <td>-Rp 13.343.660</td>
+                      <td>21 Agu 2026</td>
+                      <td><span class="badge over">Over Budget</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Pembuatan Jalan Baru">Review</button></td>
+                    </tr>
+                    <tr>
+                      <td>C-03</td>
+                      <td>Membuat Bedengan</td>
+                      <td>Pembibitan Mukuna</td>
+                      <td>12 Bedengan</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:100%; background:linear-gradient(90deg, #4d7f79, #6cb0a7);"></i></div>
+                          <em>12</em>
+                        </div>
+                      </td>
+                      <td>0</td>
+                      <td>Rp 28.000.000</td>
+                      <td>Rp 27.600.000</td>
+                      <td>Rp 400.000</td>
+                      <td>03 Jul 2026</td>
+                      <td><span class="badge done">Selesai</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Parit Batas / Isolasi">Lihat</button></td>
+                    </tr>
+                    <tr>
+                      <td>E-02</td>
+                      <td>Pemupukan MOP</td>
+                      <td>Pemupukan</td>
+                      <td>3.857 Pokok</td>
+                      <td>
+                        <div class="mini-progress">
+                          <div class="progress-track"><i style="width:44%; background:linear-gradient(90deg, #87553f, #c08257);"></i></div>
+                          <em>1.697</em>
+                        </div>
+                      </td>
+                      <td>2.160</td>
+                      <td>Rp 23.903.400</td>
+                      <td>Rp 26.100.000</td>
+                      <td>-Rp 2.196.600</td>
+                      <td>10 Sep 2026</td>
+                      <td><span class="badge over">Over Budget</span></td>
+                      <td><button class="chip open-progress-modal" data-item="Pembuatan Jalan Baru">Review</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="wbd-footer">
+                <div class="chip">Sticky summary bar</div>
+                <div class="chip">Update harian / mingguan</div>
+                <div class="chip">Warning deviasi</div>
+                <div class="chip">Drill-down ke item</div>
+              </div>
+            </div>
+
+            <div class="side-panel">
+              <div class="panel-block">
+                <h4>Logika Status Otomatis</h4>
+                <p>Perubahan status dihitung dari akumulasi realisasi volume dan akumulasi biaya realisasi terhadap baseline rencana.</p>
+                <div class="progress-list">
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Belum Ada Realisasi</strong>
+                      <span>Jika total realisasi volume masih 0</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Sebagian</strong>
+                      <span>Jika realisasi di antara 0 dan rencana</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Selesai</strong>
+                      <span>Jika realisasi sama dengan rencana</span>
+                    </div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head">
+                      <strong>Over Progress / Over Budget</strong>
+                      <span>Jika realisasi melewati volume atau biaya rencana</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-layout" style="margin-top:18px;">
+            <div class="panel-block">
+              <h4>Activity Log Update Terbaru</h4>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-dot"></div>
+                  <div>
+                    <strong>Pembuatan Jalan Baru direview</strong>
+                    <span>Biaya realisasi melewati rencana 11,6%. Sistem menandai potensi cost overrun untuk validasi estate manager.</span>
+                  </div>
+                  <span>10 menit lalu</span>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot"></div>
+                  <div>
+                    <strong>Tumbang / Bongkar / Chipping ditambah 300 pokok</strong>
+                    <span>Progress volume naik, kurva actual volume akan ikut menyesuaikan pada dashboard S-Curve.</span>
+                  </div>
+                  <span>Hari ini</span>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot"></div>
+                  <div>
+                    <strong>Pemupukan MOP menerima pembayaran tahap 2</strong>
+                    <span>Biaya realisasi bertambah Rp 6,4 juta dan status menjadi perlu review anggaran.</span>
+                  </div>
+                  <span>Kemarin</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-panel">
+              <div class="empty-state">Empty state: saat belum ada input progress, tampilkan ajakan “Mulai catat progress lapangan pertama” dengan tombol tambah progress.</div>
+              <div class="loading-state">Loading state: sinkronisasi volume realisasi, biaya realisasi, dan log update terbaru dari lapangan.</div>
+              <div class="danger-box">Catatan pengembangan: halaman ini siap diperluas menjadi input harian, mingguan, approval pembayaran, dan upload bukti dari perangkat mobile.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s-curve" class="page">
+        <div class="section-card glass">
+          <div class="section-title">
+            <div>
+              <h3>S-Curve Progress</h3>
+              <p>Layar analitik untuk membandingkan kurva rencana dan realisasi, baik untuk volume pekerjaan maupun biaya proyek replanting secara kumulatif.</p>
+            </div>
+            <div class="cluster">
+              <div class="chip">Baseline vs Actual</div>
+              <div class="chip status-warn">Deviasi Progress -6,4%</div>
+              <div class="chip status-bad">Deviasi Biaya +4,2%</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <select>
+              <option>Periode Juni - Desember 2026</option>
+              <option>Kuartal 3 2026</option>
+            </select>
+            <select>
+              <option>Semua Grup</option>
+              <option>Persiapan Areal</option>
+              <option>Persiapan Tanam</option>
+              <option>Pemupukan</option>
+            </select>
+            <select>
+              <option>Semua Blok / Areal</option>
+              <option>Blok Utara</option>
+              <option>Blok Timur</option>
+            </select>
+            <select>
+              <option>Mingguan</option>
+              <option>Bulanan</option>
+            </select>
+            <button class="btn secondary">Toggle Baseline vs Actual</button>
+            <div class="stretch"></div>
+            <button class="btn secondary">Export Chart</button>
+            <button class="btn">Export Laporan</button>
+          </div>
+
+          <div class="summary-bar">
+            <div class="summary-item">
+              <span>Progress Volume Rencana Kumulatif</span>
+              <strong>74,2%</strong>
+            </div>
+            <div class="summary-item">
+              <span>Progress Volume Realisasi Kumulatif</span>
+              <strong>67,8%</strong>
+            </div>
+            <div class="summary-item">
+              <span>Biaya Rencana Kumulatif</span>
+              <strong>Rp 5,06 M</strong>
+            </div>
+            <div class="summary-item">
+              <span>Biaya Realisasi Kumulatif</span>
+              <strong>Rp 5,28 M</strong>
+            </div>
+          </div>
+
+          <div class="curve-layout">
+            <div class="curve-stack">
+              <div class="chart-card">
+                <div class="chart-meta">
+                  <div>
+                    <h4>S-Curve Progress Volume</h4>
+                    <p>Membandingkan kurva plan volume dan actual volume kumulatif. Area arsiran menonjolkan gap ketika realisasi tertinggal dari baseline.</p>
+                  </div>
+                  <div class="cluster">
+                    <div class="chip"><i style="width:10px;height:10px;border-radius:50%;background:#2d7d46;display:inline-block;"></i> Plan Volume</div>
+                    <div class="chip"><i style="width:10px;height:10px;border-radius:50%;background:#d4a537;display:inline-block;"></i> Actual Volume</div>
+                  </div>
+                </div>
+                <div class="chart-shell">
+                  <svg class="chart-svg" viewBox="0 0 820 280" role="img" aria-label="S-Curve volume">
+                    <defs>
+                      <linearGradient id="volShade" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="rgba(212,165,55,0.32)"/>
+                        <stop offset="100%" stop-color="rgba(212,165,55,0.05)"/>
+                      </linearGradient>
+                    </defs>
+                    <g stroke="rgba(42,69,53,0.12)" stroke-width="1">
+                      <line x1="52" y1="32" x2="52" y2="230"></line>
+                      <line x1="52" y1="230" x2="784" y2="230"></line>
+                      <line x1="52" y1="190" x2="784" y2="190"></line>
+                      <line x1="52" y1="150" x2="784" y2="150"></line>
+                      <line x1="52" y1="110" x2="784" y2="110"></line>
+                      <line x1="52" y1="70" x2="784" y2="70"></line>
+                    </g>
+                    <path d="M52 230 C120 220, 170 205, 220 188 S330 150, 390 118 S520 78, 610 56 S710 34, 784 26"
+                      fill="none" stroke="#2d7d46" stroke-width="4" stroke-linecap="round"></path>
+                    <path d="M52 230 C120 228, 170 220, 220 205 S330 175, 390 145 S520 105, 610 87 S710 72, 784 60"
+                      fill="none" stroke="#d4a537" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 0"></path>
+                    <path d="M52 230 C120 220, 170 205, 220 188 S330 150, 390 118 S520 78, 610 56 S710 34, 784 26
+                             L784 60 C710 72, 610 87, 520 105 S390 145, 330 175 S220 205, 170 220 C120 228, 80 230, 52 230 Z"
+                      fill="rgba(212,165,55,0.18)"></path>
+                    <line x1="540" y1="22" x2="540" y2="230" stroke="#cb5f45" stroke-width="2"></line>
+                    <g fill="#2d7d46">
+                      <circle cx="390" cy="118" r="5"></circle>
+                      <circle cx="610" cy="56" r="5"></circle>
+                    </g>
+                    <g fill="#d4a537">
+                      <circle cx="390" cy="145" r="5"></circle>
+                      <circle cx="610" cy="87" r="5"></circle>
+                    </g>
+                    <g font-size="11" fill="#66756b">
+                      <text x="10" y="232">0%</text>
+                      <text x="4" y="192">25%</text>
+                      <text x="4" y="152">50%</text>
+                      <text x="4" y="112">75%</text>
+                      <text x="0" y="72">100%</text>
+                      <text x="548" y="18">Minggu ini</text>
+                    </g>
+                  </svg>
+                  <div class="axis-labels">
+                    <span>Juni</span>
+                    <span>Juli</span>
+                    <span>Agustus</span>
+                    <span>September</span>
+                    <span>Oktober</span>
+                    <span>November</span>
+                    <span>Desember</span>
+                  </div>
+                </div>
+                <div class="chart-note">Insight: volume actual masih tertinggal sekitar 6,4% dari baseline kumulatif. Gap terbesar mulai terlihat pada transisi akhir Agustus menuju September, terutama dari item pekerjaan jalan baru dan pekerjaan lapangan.</div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-meta">
+                  <div>
+                    <h4>S-Curve Progress Biaya</h4>
+                    <p>Membandingkan plan cost dan actual cost kumulatif. Kurva actual biaya yang lebih curam memberi sinyal cost overrun walau volume belum sepenuhnya mengejar rencana.</p>
+                  </div>
+                  <div class="cluster">
+                    <div class="chip"><i style="width:10px;height:10px;border-radius:50%;background:#4d7f79;display:inline-block;"></i> Plan Biaya</div>
+                    <div class="chip"><i style="width:10px;height:10px;border-radius:50%;background:#cb5f45;display:inline-block;"></i> Actual Biaya</div>
+                  </div>
+                </div>
+                <div class="chart-shell">
+                  <svg class="chart-svg" viewBox="0 0 820 280" role="img" aria-label="S-Curve biaya">
+                    <g stroke="rgba(42,69,53,0.12)" stroke-width="1">
+                      <line x1="52" y1="32" x2="52" y2="230"></line>
+                      <line x1="52" y1="230" x2="784" y2="230"></line>
+                      <line x1="52" y1="190" x2="784" y2="190"></line>
+                      <line x1="52" y1="150" x2="784" y2="150"></line>
+                      <line x1="52" y1="110" x2="784" y2="110"></line>
+                      <line x1="52" y1="70" x2="784" y2="70"></line>
+                    </g>
+                    <path d="M52 230 C112 224, 160 212, 220 198 S330 162, 390 132 S518 96, 610 64 S706 40, 784 30"
+                      fill="none" stroke="#4d7f79" stroke-width="4" stroke-linecap="round"></path>
+                    <path d="M52 230 C112 226, 160 216, 220 204 S330 170, 390 136 S518 88, 610 50 S706 28, 784 18"
+                      fill="none" stroke="#cb5f45" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10"></path>
+                    <line x1="540" y1="22" x2="540" y2="230" stroke="#cb5f45" stroke-width="2"></line>
+                    <g fill="#4d7f79">
+                      <circle cx="390" cy="132" r="5"></circle>
+                      <circle cx="610" cy="64" r="5"></circle>
+                    </g>
+                    <g fill="#cb5f45">
+                      <circle cx="390" cy="136" r="5"></circle>
+                      <circle cx="610" cy="50" r="5"></circle>
+                    </g>
+                    <g font-size="11" fill="#66756b">
+                      <text x="14" y="232">0</text>
+                      <text x="8" y="192">25%</text>
+                      <text x="8" y="152">50%</text>
+                      <text x="8" y="112">75%</text>
+                      <text x="4" y="72">100%</text>
+                      <text x="548" y="18">Minggu ini</text>
+                    </g>
+                  </svg>
+                  <div class="axis-labels">
+                    <span>Juni</span>
+                    <span>Juli</span>
+                    <span>Agustus</span>
+                    <span>September</span>
+                    <span>Oktober</span>
+                    <span>November</span>
+                    <span>Desember</span>
+                  </div>
+                </div>
+                <div class="chart-note">Insight: biaya actual kumulatif sudah 4,2% di atas rencana. Kenaikan paling tajam berasal dari pekerjaan jalan baru dan pembayaran pemupukan yang lebih cepat dari baseline.</div>
+              </div>
+            </div>
+
+            <div class="insight-panel">
+              <div class="panel-block">
+                <h4>Ringkasan Deviasi</h4>
+                <div class="insight-grid">
+                  <div class="insight-stat">
+                    <span>Deviasi Progress</span>
+                    <strong>-6,4%</strong>
+                  </div>
+                  <div class="insight-stat">
+                    <span>Deviasi Biaya</span>
+                    <strong>+4,2%</strong>
+                  </div>
+                  <div class="insight-stat">
+                    <span>Risiko Keterlambatan</span>
+                    <strong>Menengah</strong>
+                  </div>
+                  <div class="insight-stat">
+                    <span>Potensi Cost Overrun</span>
+                    <strong>Perlu Review</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-block">
+                <h4>Insight Manajemen</h4>
+                <div class="deviation-list">
+                  <div class="deviation-row">
+                    <strong>Realisasi volume berada di bawah rencana</strong>
+                    <span>Kurva actual volume masih tertinggal karena beberapa item pekerjaan lapangan belum sepenuhnya aktif meski baseline sudah masuk fase akselerasi.</span>
+                  </div>
+                  <div class="deviation-row">
+                    <strong>Biaya aktual bergerak lebih cepat dari progres fisik</strong>
+                    <span>Ada sinyal pembengkakan biaya ketika pembayaran pekerjaan jalan dan pemupukan terjadi lebih cepat daripada kenaikan volume kumulatif.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-block">
+                <h4>Penyumbang Deviasi Terbesar</h4>
+                <div class="deviation-list">
+                  <div class="deviation-row">
+                    <strong>Pembuatan Jalan Baru</strong>
+                    <span>Status: Over Budget</span>
+                    <div class="deviation-metric"><span>Deviasi Progress -3,1%</span><span>Deviasi Biaya +11,6%</span></div>
+                  </div>
+                  <div class="deviation-row">
+                    <strong>Parit Batas / Isolasi</strong>
+                    <span>Status: Sebagian</span>
+                    <div class="deviation-metric"><span>Deviasi Progress -1,8%</span><span>Deviasi Biaya -0,7%</span></div>
+                  </div>
+                  <div class="deviation-row">
+                    <strong>Pemupukan MOP</strong>
+                    <span>Status: Over Budget</span>
+                    <div class="deviation-metric"><span>Deviasi Progress -0,9%</span><span>Deviasi Biaya +9,1%</span></div>
+                  </div>
+                  <div class="deviation-row">
+                    <strong>Membuat Bedengan</strong>
+                    <span>Status: Selesai</span>
+                    <div class="deviation-metric"><span>Deviasi Progress 0%</span><span>Deviasi Biaya -1,4%</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="empty-state">Drill-down placeholder: klik salah satu item deviasi untuk membuka detail WBD, riwayat progress, dan breakdown biaya penyebab gap plan vs actual.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="wbdGroupModal" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <h4 id="wbdGroupModalTitle">Tambah Grup Pekerjaan</h4>
+          <p>Kelola grup pekerjaan utama sebelum menambahkan item detail di bawahnya.</p>
+        </div>
+        <button class="modal-close" id="closeWbdGroupModalBtn" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="panel-block">
+          <div class="form-grid">
+            <div class="field"><label>Kode Grup</label><input type="text" value="A" id="groupCode"></div>
+            <div class="field"><label>Status Grup</label><select id="groupStatus"><option>Belum Mulai</option><option selected>Berjalan</option><option>Selesai</option></select></div>
+            <div class="field full"><label>Nama Grup Pekerjaan</label><input type="text" value="Persiapan Areal" id="groupName"></div>
+            <div class="field full"><label>Deskripsi Singkat</label><input type="text" value="Aktivitas awal pembukaan area, pembersihan, dan pengendalian gulma."></div>
+            <div class="field"><label>Tanggal Mulai Grup</label><input type="date" value="2026-06-08" id="groupStartDate"></div>
+            <div class="field"><label>Durasi Grup</label><input type="number" value="42" id="groupDuration"></div>
+            <div class="field"><label>Tanggal Akhir Grup</label><input class="read-only" type="text" value="2026-07-19" id="groupEndDate" readonly></div>
+            <div class="field"><label>Bobot Grup</label><input type="number" value="18.40" id="groupWeightInput"></div>
+            <div class="field full"><label>Catatan</label><input type="text" value="Pastikan sinkron dengan baseline schedule dan kebutuhan alat berat."></div>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h4>Preview Grup</h4>
+          <div class="preview-grid">
+            <div class="preview-item"><span>Estimasi Tanggal Akhir</span><strong id="groupEndPreview">2026-07-19</strong></div>
+            <div class="preview-item"><span>Bobot terhadap Proyek</span><strong id="groupWeightPreview">18,40%</strong></div>
+            <div class="preview-item"><span>Jumlah Item Placeholder</span><strong id="groupItemCountPreview">9 item</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="chip">Mode modal grup</div>
+        <div class="cluster"><button class="btn secondary" id="cancelWbdGroupModalBtn">Batal</button><button class="btn">Simpan Grup</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="wbdItemModal" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <h4 id="wbdItemModalTitle">Tambah Item Pekerjaan</h4>
+          <p>Gunakan form ini untuk menambah atau mengubah item WBD tanpa memenuhi halaman utama.</p>
+        </div>
+        <button class="modal-close" id="closeWbdItemModalBtn" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="panel-block">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Parent Grup</label>
+              <select id="itemParentGroup">
+                <option>Persiapan Areal</option>
+                <option>Persiapan Tanam</option>
+                <option>Pekerjaan Lapangan</option>
+              </select>
+            </div>
+            <div class="field full"><label>Nama Pekerjaan</label><input type="text" value="Semprot Blangket Gulma 1x" id="jobName"></div>
+            <div class="field"><label>Satuan</label><input type="text" value="Keft" id="unit"></div>
+            <div class="field"><label>Status</label><select><option>Belum Mulai</option><option selected>Berjalan</option><option>Selesai</option><option>Terlambat</option></select></div>
+            <div class="field"><label>Volume</label><input type="number" value="1144" id="volume"></div>
+            <div class="field"><label>Tarif</label><input type="number" value="7500" id="rate"></div>
+            <div class="field"><label>Tanggal Mulai</label><input type="date" value="2026-07-13" id="startDate"></div>
+            <div class="field"><label>Durasi (hari)</label><input type="number" value="14" id="duration"></div>
+            <div class="field full"><label>Tanggal Akhir</label><input class="read-only" type="text" value="2026-07-26" id="endDate" readonly></div>
+            <div class="field full"><label>Catatan</label><input type="text" value="Pastikan aplikasi herbisida dan bahan sinkron dengan stok gudang."></div>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h4>Preview Item</h4>
+          <div class="preview-grid">
+            <div class="preview-item"><span>Total Biaya</span><strong id="calcCost">Rp 8.580.000</strong></div>
+            <div class="preview-item"><span>% Komponen</span><strong id="calcComponent">0,59%</strong></div>
+            <div class="preview-item"><span>% Total</span><strong id="calcTotal">0,11%</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="chip">Mode modal item</div>
+        <div class="cluster"><button class="btn secondary" id="cancelWbdItemModalBtn">Batal</button><button class="btn">Simpan Item</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="progressModal" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <h4>Form Input Progress</h4>
+          <p>Input realisasi volume pekerjaan dan biaya pembayaran dari lapangan tanpa meninggalkan halaman monitoring progress.</p>
+        </div>
+        <button class="modal-close" id="closeProgressModalBtn" aria-label="Tutup modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="panel-block">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Pilih Item Pekerjaan</label>
+              <select id="progressItem">
+                <option>Tumbang / Bongkar / Chipping</option>
+                <option>Parit Batas / Isolasi</option>
+                <option>Pembuatan Jalan Baru</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Grup Pekerjaan</label>
+              <input class="read-only" type="text" value="Persiapan Areal" id="progressGroup" readonly>
+            </div>
+            <div class="field">
+              <label>Volume Rencana</label>
+              <input class="read-only" type="text" value="3.857 Pokok" id="plannedVolumeLabel" readonly>
+            </div>
+            <div class="field">
+              <label>Realisasi Saat Ini</label>
+              <input class="read-only" type="text" value="2.775 Pokok" id="currentRealizedLabel" readonly>
+            </div>
+            <div class="field">
+              <label>Input Realisasi Volume</label>
+              <input type="number" value="300" id="progressVolumeInput">
+            </div>
+            <div class="field">
+              <label>Biaya Dibayarkan</label>
+              <input type="number" value="18000000" id="progressCostInput">
+            </div>
+            <div class="field">
+              <label>Tanggal Progress</label>
+              <input type="date" value="2026-06-07" id="progressDateInput">
+            </div>
+            <div class="field">
+              <label>Status Update</label>
+              <input class="read-only" type="text" value="Sebagian" id="progressStatusLabel" readonly>
+            </div>
+            <div class="field full">
+              <label>Catatan Lapangan</label>
+              <input type="text" value="Cuaca cerah, alat berat aktif 2 unit, akses blok lancar.">
+            </div>
+            <div class="field full">
+              <label>Upload Bukti / Dokumentasi</label>
+              <div class="upload-placeholder">Placeholder upload foto progres, bukti pembayaran, atau BA pekerjaan.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h4>Preview Hasil Update</h4>
+          <p>Ringkasan ini membantu user melihat dampak input sebelum progress disimpan ke sistem.</p>
+          <div class="preview-grid four-cols">
+            <div class="preview-item">
+              <span>Total Volume Setelah Update</span>
+              <strong id="progressTotalVolume">3.075</strong>
+            </div>
+            <div class="preview-item">
+              <span>Total Biaya Setelah Update</span>
+              <strong id="progressTotalCost">Rp 187.200.000</strong>
+            </div>
+            <div class="preview-item">
+              <span>Sisa Volume</span>
+              <strong id="progressRemainingVolume">782</strong>
+            </div>
+            <div class="preview-item">
+              <span>Sisa Biaya</span>
+              <strong id="progressRemainingCost">Rp 44.220.000</strong>
+            </div>
+          </div>
+          <div class="modal-placeholder">Konfirmasi simpan placeholder: “Simpan update progress tanggal 07 Juni 2026 untuk item yang dipilih?”</div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="chip status-ok">Progress akan terhubung ke WBD dan S-Curve</div>
+        <div class="cluster">
+          <button class="btn secondary" id="cancelProgressModalBtn">Batal</button>
+          <button class="btn">Simpan Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        navButtons.forEach((btn) => btn.classList.remove("active"));
+        pages.forEach((page) => page.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.page).classList.add("active");
+      });
+    });
+
+    const volumeInput = document.getElementById("volume");
+    const rateInput = document.getElementById("rate");
+    const startInput = document.getElementById("startDate");
+    const durationInput = document.getElementById("duration");
+    const endDateInput = document.getElementById("endDate");
+    const costOutput = document.getElementById("calcCost");
+    const componentOutput = document.getElementById("calcComponent");
+    const totalOutput = document.getElementById("calcTotal");
+    const progressItem = document.getElementById("progressItem");
+    const progressGroup = document.getElementById("progressGroup");
+    const plannedVolumeLabel = document.getElementById("plannedVolumeLabel");
+    const currentRealizedLabel = document.getElementById("currentRealizedLabel");
+    const progressVolumeInput = document.getElementById("progressVolumeInput");
+    const progressCostInput = document.getElementById("progressCostInput");
+    const progressDateInput = document.getElementById("progressDateInput");
+    const progressStatusLabel = document.getElementById("progressStatusLabel");
+    const progressTotalVolume = document.getElementById("progressTotalVolume");
+    const progressTotalCost = document.getElementById("progressTotalCost");
+    const progressRemainingVolume = document.getElementById("progressRemainingVolume");
+    const progressRemainingCost = document.getElementById("progressRemainingCost");
+    const progressModal = document.getElementById("progressModal");
+    const openProgressModalBtn = document.getElementById("openProgressModalBtn");
+    const closeProgressModalBtn = document.getElementById("closeProgressModalBtn");
+    const cancelProgressModalBtn = document.getElementById("cancelProgressModalBtn");
+    const rowProgressTriggers = document.querySelectorAll(".open-progress-modal");
+    const wbdGroupModal = document.getElementById("wbdGroupModal");
+    const wbdItemModal = document.getElementById("wbdItemModal");
+    const openGroupModalBtn = document.getElementById("openGroupModalBtn");
+    const openItemModalBtn = document.getElementById("openItemModalBtn");
+    const closeWbdGroupModalBtn = document.getElementById("closeWbdGroupModalBtn");
+    const cancelWbdGroupModalBtn = document.getElementById("cancelWbdGroupModalBtn");
+    const closeWbdItemModalBtn = document.getElementById("closeWbdItemModalBtn");
+    const cancelWbdItemModalBtn = document.getElementById("cancelWbdItemModalBtn");
+    const openWbdGroupModalButtons = document.querySelectorAll(".open-wbd-group-modal");
+    const openWbdItemModalButtons = document.querySelectorAll(".open-wbd-item-modal");
+    const wbdGroupModalTitle = document.getElementById("wbdGroupModalTitle");
+    const wbdItemModalTitle = document.getElementById("wbdItemModalTitle");
+    const groupCode = document.getElementById("groupCode");
+    const groupName = document.getElementById("groupName");
+    const groupStartDate = document.getElementById("groupStartDate");
+    const groupDuration = document.getElementById("groupDuration");
+    const groupEndDate = document.getElementById("groupEndDate");
+    const groupWeightInput = document.getElementById("groupWeightInput");
+    const groupStatus = document.getElementById("groupStatus");
+    const groupEndPreview = document.getElementById("groupEndPreview");
+    const groupWeightPreview = document.getElementById("groupWeightPreview");
+    const groupItemCountPreview = document.getElementById("groupItemCountPreview");
+    const itemParentGroup = document.getElementById("itemParentGroup");
+
+    const subtotalGroup = 1446200000;
+    const groupWeight = 0.184;
+    const groupItemCountMap = {
+      "Persiapan Areal": "9 item",
+      "Persiapan Tanam": "12 item",
+      "Pekerjaan Lapangan": "31 item"
+    };
+    const progressDemoData = {
+      "Tumbang / Bongkar / Chipping": {
+        group: "Persiapan Areal",
+        plannedVolume: 3857,
+        currentVolume: 2775,
+        plannedCost: 231420000,
+        currentCost: 169200000,
+        unit: "Pokok"
+      },
+      "Parit Batas / Isolasi": {
+        group: "Persiapan Tanam",
+        plannedVolume: 3200,
+        currentVolume: 2976,
+        plannedCost: 104000000,
+        currentCost: 97500000,
+        unit: "Mtr"
+      },
+      "Pembuatan Jalan Baru": {
+        group: "Persiapan Tanam",
+        plannedVolume: 2.1,
+        currentVolume: 2.27,
+        plannedCost: 115196340,
+        currentCost: 128540000,
+        unit: "Km"
+      }
+    };
+
+    function formatIDR(value) {
+      return "Rp " + new Intl.NumberFormat("id-ID").format(Math.round(value));
+    }
+
+    function formatPercent(value) {
+      return new Intl.NumberFormat("id-ID", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value) + "%";
+    }
+
+    function computeEndDate(start, duration) {
+      if (!start || !duration) return "";
+      const date = new Date(start + "T00:00:00");
+      date.setDate(date.getDate() + Number(duration) - 1);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function formatNumberID(value, decimals = 0) {
+      return new Intl.NumberFormat("id-ID", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function recalc() {
+      const volume = Number(volumeInput.value || 0);
+      const rate = Number(rateInput.value || 0);
+      const duration = Number(durationInput.value || 0);
+      const totalCost = volume * rate;
+      const component = subtotalGroup ? (totalCost / subtotalGroup) * 100 : 0;
+      const total = component * groupWeight;
+
+      endDateInput.value = computeEndDate(startInput.value, duration);
+      costOutput.textContent = formatIDR(totalCost);
+      componentOutput.textContent = formatPercent(component);
+      totalOutput.textContent = formatPercent(total);
+    }
+
+    function recalcGroupPreview() {
+      const endDate = computeEndDate(groupStartDate.value, Number(groupDuration.value || 0));
+      groupEndDate.value = endDate;
+      groupEndPreview.textContent = endDate;
+      groupWeightPreview.textContent = formatPercent(Number(groupWeightInput.value || 0));
+      groupItemCountPreview.textContent = groupItemCountMap[groupName.value] || "8 item";
+    }
+
+    function recalcProgressPreview() {
+      const selected = progressDemoData[progressItem.value];
+      const addedVolume = Number(progressVolumeInput.value || 0);
+      const addedCost = Number(progressCostInput.value || 0);
+      const totalVolume = selected.currentVolume + addedVolume;
+      const totalCost = selected.currentCost + addedCost;
+      const remainingVolume = selected.plannedVolume - totalVolume;
+      const remainingCost = selected.plannedCost - totalCost;
+
+      let status = "Sebagian";
+      if (totalVolume <= 0) {
+        status = "Belum Ada Realisasi";
+      } else if (totalVolume > selected.plannedVolume) {
+        status = "Over Progress";
+      } else if (totalVolume === selected.plannedVolume) {
+        status = "Selesai";
+      }
+
+      if (totalCost > selected.plannedCost) {
+        status = status === "Over Progress" ? "Over Progress & Over Budget" : "Over Budget";
+      }
+
+      progressGroup.value = selected.group;
+      plannedVolumeLabel.value = `${formatNumberID(selected.plannedVolume, selected.unit === "Km" ? 2 : 0)} ${selected.unit}`;
+      currentRealizedLabel.value = `${formatNumberID(selected.currentVolume, selected.unit === "Km" ? 2 : 0)} ${selected.unit}`;
+      progressStatusLabel.value = `${status} | ${progressDateInput.value || "-"}`;
+      progressTotalVolume.textContent = `${formatNumberID(totalVolume, selected.unit === "Km" ? 2 : 0)} ${selected.unit}`;
+      progressTotalCost.textContent = formatIDR(totalCost);
+      progressRemainingVolume.textContent = `${formatNumberID(remainingVolume, selected.unit === "Km" ? 2 : 0)} ${selected.unit}`;
+      progressRemainingCost.textContent = formatIDR(remainingCost);
+    }
+
+    function openModal(modal) {
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      if (![progressModal, wbdGroupModal, wbdItemModal].some((m) => m.classList.contains("open"))) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function openWbdGroupModal(mode, data = {}) {
+      wbdGroupModalTitle.textContent = mode === "edit" ? "Edit Grup Pekerjaan" : "Tambah Grup Pekerjaan";
+      groupCode.value = data.code || "G";
+      groupName.value = data.name || "Grup Baru";
+      groupStartDate.value = data.start || "2026-06-08";
+      groupDuration.value = data.duration || "30";
+      groupWeightInput.value = data.weight || "12.50";
+      groupStatus.value = data.status || "Berjalan";
+      recalcGroupPreview();
+      openModal(wbdGroupModal);
+    }
+
+    function openWbdItemModal(mode, data = {}) {
+      wbdItemModalTitle.textContent = mode === "edit" ? "Edit Item Pekerjaan" : "Tambah Item Pekerjaan";
+      itemParentGroup.value = data.group || "Persiapan Areal";
+      jobName.value = data.name || "Item Pekerjaan Baru";
+      unit.value = data.unit || "Unit";
+      volumeInput.value = data.volume || 0;
+      rateInput.value = data.rate || 0;
+      startInput.value = data.start || "2026-07-13";
+      durationInput.value = data.duration || 14;
+      recalc();
+      openModal(wbdItemModal);
+    }
+
+    function openProgressModal(itemName) {
+      if (itemName && progressDemoData[itemName]) {
+        progressItem.value = itemName;
+      }
+      recalcProgressPreview();
+      openModal(progressModal);
+    }
+
+    function closeProgressModal() {
+      closeModal(progressModal);
+    }
+
+    [volumeInput, rateInput, startInput, durationInput].forEach((input) => {
+      input.addEventListener("input", recalc);
+      input.addEventListener("change", recalc);
+    });
+
+    [progressItem, progressVolumeInput, progressCostInput, progressDateInput].forEach((input) => {
+      input.addEventListener("input", recalcProgressPreview);
+      input.addEventListener("change", recalcProgressPreview);
+    });
+    [groupCode, groupName, groupStartDate, groupDuration, groupWeightInput].forEach((input) => {
+      input.addEventListener("input", recalcGroupPreview);
+      input.addEventListener("change", recalcGroupPreview);
+    });
+
+    openGroupModalBtn.addEventListener("click", () => openWbdGroupModal("add"));
+    openItemModalBtn.addEventListener("click", () => openWbdItemModal("add", { group: "Persiapan Areal", volume: 1144, rate: 7500 }));
+    closeWbdGroupModalBtn.addEventListener("click", () => closeModal(wbdGroupModal));
+    cancelWbdGroupModalBtn.addEventListener("click", () => closeModal(wbdGroupModal));
+    closeWbdItemModalBtn.addEventListener("click", () => closeModal(wbdItemModal));
+    cancelWbdItemModalBtn.addEventListener("click", () => closeModal(wbdItemModal));
+    openWbdGroupModalButtons.forEach((button) => {
+      button.addEventListener("click", () => openWbdGroupModal("edit", {
+        code: button.dataset.code,
+        name: button.dataset.name,
+        start: button.dataset.code === "B" ? "2026-07-20" : "2026-06-08",
+        duration: button.dataset.code === "B" ? "63" : "42",
+        weight: button.dataset.code === "B" ? "24.84" : "18.40",
+        status: "Berjalan"
+      }));
+    });
+    openWbdItemModalButtons.forEach((button) => {
+      button.addEventListener("click", () => openWbdItemModal("edit", {
+        group: button.dataset.group,
+        name: button.dataset.name,
+        unit: button.dataset.unit,
+        volume: button.dataset.volume,
+        rate: button.dataset.rate,
+        start: button.dataset.start,
+        duration: button.dataset.duration
+      }));
+    });
+    openProgressModalBtn.addEventListener("click", () => openProgressModal("Tumbang / Bongkar / Chipping"));
+    closeProgressModalBtn.addEventListener("click", closeProgressModal);
+    cancelProgressModalBtn.addEventListener("click", closeProgressModal);
+    [progressModal, wbdGroupModal, wbdItemModal].forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal(modal);
+        }
+      });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        [progressModal, wbdGroupModal, wbdItemModal].forEach((modal) => {
+          if (modal.classList.contains("open")) closeModal(modal);
+        });
+      }
+    });
+    rowProgressTriggers.forEach((button) => {
+      button.addEventListener("click", () => openProgressModal(button.dataset.item));
+    });
+
+    recalc();
+    recalcGroupPreview();
+    recalcProgressPreview();
+  </script>
+</body>
+</html>
